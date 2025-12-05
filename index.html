@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فاکتور دیجیتال </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* تنظیمات فونت و اسکرول بار مطابق با طرح جدید */
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; /* slate-900 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1; /* indigo-500 */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5; /* indigo-600 */
+        }
+
+        /* استایل سفارشی برای ردیف‌های متناوب جدول */
+        #invoice-items-body tr:nth-child(even) {
+            background-color: rgba(20, 26, 40, 0.5); /* کمی تیره‌تر برای نوارها */
+        }
+        
+        .header-gradient {
+            background-image: linear-gradient(to right, var(--tw-gradient-stops));
+            --tw-gradient-from: #4f46e5; /* Indigo-600 */
+            --tw-gradient-to: #0ea5e9;   /* Sky-500 */
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200">
+
+    <div class="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
+        <!-- هدر با گرادیانت شیک و سایه برجسته -->
+        <header class="flex justify-between items-center mb-10 header-gradient p-8 rounded-3xl shadow-2xl shadow-indigo-500/30">
+            
+            <!-- لوگوی اصلی شرکت/مجموعه (سمت چپ) - محصول/سرویس -->
+            <!-- اندازه لوگوی سمت چپ افزایش داده شد -->
+            <svg class="h-20 w-20 md:h-24 md:w-24 text-white p-2 bg-white/10 rounded-xl" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+            </svg>
+            
+            <div class="text-center">
+                <!-- نام شرکت (حالا در خط اول با فونت کوچکتر) -->
+                <p class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-1">گروه توسعه نرم‌افزار شرکت فناوران هوشمند الماس پارس</p>
+                <!-- صورت‌حساب خدمات (حالا در خط دوم با فونت کوچکتر) -->
+                <h1 class="text-base sm:text-lg text-indigo-100 font-medium">صورت‌حساب خدمات</h1>
+                <p class="text-sm text-indigo-200 mt-2" data-invoice-id="INV-2025-487A">شماره فاکتور: INV-2025-487A</p>
+            </div>
+
+            <!-- لوگوی ثانویه شرکت/مجموعه (سمت راست - لوگو شرکت با فرمت PNG) -->
+            <!-- اندازه لوگوی سمت راست افزایش داده شد -->
+            <img src="asset/logo1.png" 
+                 alt="لوگوی شرکت" 
+                 class="h-20 w-20 md:h-24 md:w-24 p-2 bg-white rounded-full object-contain shadow-lg shadow-black/50"
+                 onerror="this.onerror=null; this.src='https://placehold.co/96x96/f87171/ffffff?text=Logo+Error';">
+
+        </header>
+
+        <!-- بخش اطلاعات مشتری و پروژه با طراحی کارتی تمیز -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 p-8 bg-slate-800 rounded-2xl shadow-xl border border-slate-700">
+            <div class="md:col-span-2">
+                <h2 class="text-2xl font-bold text-indigo-400 mb-4 border-b border-slate-700 pb-2">اطلاعات مشتری</h2>
+                <div class="space-y-2 text-base">
+                    <p>
+                        <span class="text-slate-400 w-28 inline-block">نام:</span>
+                        <span data-customer-name="سرکار خانم دکتر عکاشه" class="font-semibold text-white">سرکار خانم دکتر عکاشه</span>
+                    </p>
+                </div>
+            </div>
+            <div class="border-t pt-6 md:border-t-0 md:border-r border-slate-700 md:pr-6">
+                <h2 class="text-2xl font-bold text-indigo-400 mb-4 border-b border-slate-700 pb-2">جزئیات پروژه</h2>
+                 <!-- عنوان جدید پروژه -->
+                 <p data-project-name="توسعه وبسایت نوبت دهی و پیاده سازی بستر تماشای ویدئو آنلاین" class="text-xl font-extrabold text-sky-400 mb-2">توسعه وبسایت نوبت دهی و پیاده سازی بستر تماشای ویدئو آنلاین</p>
+                 <span class="text-sm text-slate-400">تاریخ صدور: <span class="font-bold text-white">۱۴۰۴/۰۹/۱۴</span></span>
+            </div>
+        </section>
+
+        <main>
+            <h2 class="text-2xl font-bold text-white mb-4">اقلام صورت‌حساب</h2>
+            <!-- Wrapper for horizontal scrolling on small screens -->
+            <div class="overflow-x-auto rounded-xl shadow-2xl border border-slate-700">
+                <table class="w-full min-w-max text-sm text-right border-collapse">
+                    <thead class="bg-indigo-700 text-indigo-100 uppercase tracking-wider sticky top-0">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 font-bold border border-indigo-600/50">شرح خدمات</th>
+                            <th scope="col" class="px-6 py-4 font-bold border border-indigo-600/50 w-40 text-left">قیمت واحد (ریال)</th>
+                            <th scope="col" class="px-6 py-4 font-bold border border-indigo-600/50 w-40 text-left">مجموع (ریال)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-items-body" class="bg-slate-800/50 text-slate-300">
+                        <!-- آیتم ۱: طراحی UI/UX - معادل ۴۵ میلیون تومان (تغییر یافته) -->
+                        <tr data-item-desc="طراحی رابط کاربری (UI/UX)" data-unit-price="450000000" data-total="450000000" class="hover:bg-slate-700 transition-colors">
+                            <td class="px-6 py-4 font-medium text-white border border-slate-700">طراحی رابط کاربری و تجربه کاربری (UI/UX)</td>
+                            <td class="px-6 py-4 border border-slate-700 text-left">۴۵۰,۰۰۰,۰۰۰</td>
+                            <td class="px-6 py-4 border border-slate-700 font-bold text-sky-400 text-left">۴۵۰,۰۰۰,۰۰۰</td>
+                        </tr>
+                        <!-- آیتم ۲: توسعه Backend (جنگو) - معادل ۱۰۰ میلیون تومان -->
+                        <tr data-item-desc="توسعه Backend با فریم ورک جنگو" data-unit-price="1000000000" data-total="1000000000" class="hover:bg-slate-700 transition-colors">
+                            <td class="px-6 py-4 font-medium text-white border border-slate-700">توسعه Backend و منطق کسب‌وکار (Django)</td>
+                            <td class="px-6 py-4 border border-slate-700 text-left">۱,۰۰۰,۰۰۰,۰۰۰</td>
+                            <td class="px-6 py-4 border border-slate-700 font-bold text-sky-400 text-left">۱,۰۰۰,۰۰۰,۰۰۰</td>
+                        </tr>
+                        <!-- آیتم ۳: توسعه Frontend - معادل ۹۵ میلیون تومان (تغییر یافته) -->
+                        <tr data-item-desc="پیاده سازی و توسعه Frontend" data-unit-price="950000000" data-total="950000000" class="hover:bg-slate-700 transition-colors">
+                            <td class="px-6 py-4 font-medium text-white border border-slate-700">پیاده‌سازی و توسعه رابط کاربری (Frontend)</td>
+                            <td class="px-6 py-4 border border-slate-700 text-left">۹۵۰,۰۰۰,۰۰۰</td>
+                            <td class="px-6 py-4 border border-slate-700 font-bold text-sky-400 text-left">۹۵۰,۰۰۰,۰۰۰</td>
+                        </tr>
+                        <!-- آیتم ۴: ادمینی و پشتیبانی (ماهیانه) - ۸ میلیون تومان (تغییر یافته) -->
+                        <tr data-item-desc="خدمات ادمینی، آپلود محتوا و پشتیبانی (حقوق ماهیانه)" data-unit-price="80000000" data-total="80000000" class="hover:bg-slate-700 transition-colors">
+                            <td class="px-6 py-4 font-medium text-white border border-slate-700">خدمات ادمینی، آپلود محتوا و پشتیبانی (حقوق ماهیانه)</td>
+                            <td class="px-6 py-4 border border-slate-700 text-left">۸۰,۰۰۰,۰۰۰</td>
+                            <td class="px-6 py-4 border border-slate-700 font-bold text-sky-400 text-left">۸۰,۰۰۰,۰۰۰</td>
+                        </tr>
+                        <!-- آیتم ۵: سئو سایت (ماهیانه) - ۹ میلیون تومان (تغییر یافته) -->
+                        <tr data-item-desc="خدمات سئو سایت (ماهیانه)" data-unit-price="90000000" data-total="90000000" class="hover:bg-slate-700 transition-colors">
+                            <td class="px-6 py-4 font-medium text-white border border-slate-700">بهینه‌سازی برای موتورهای جستجو (SEO مقدماتی - حقوق ماهیانه)</td>
+                            <td class="px-6 py-4 border border-slate-700 text-left">۹۰,۰۰۰,۰۰۰</td>
+                            <td class="px-6 py-4 border border-slate-700 font-bold text-sky-400 text-left">۹۰,۰۰۰,۰۰۰</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+        
+        <!-- بخش شرایط پرداخت و جمع‌بندی مالی (دو ستونه در دسکتاپ) -->
+        <section class="flex flex-col md:flex-row justify-between lg:justify-end gap-8 mt-10">
+
+            <!-- بلوک ۱: شرایط پرداخت (Payment Terms) -->
+            <div class="w-full md:w-80 p-6 bg-slate-800 rounded-xl shadow-xl border-t-4 border-l-4 border-indigo-500/80">
+                <h3 class="text-xl font-bold text-indigo-400 mb-4 border-b border-slate-700 pb-2">شرایط پرداخت (تومان)</h3>
+                <div class="space-y-3 text-sm">
+                    <!-- پیش پرداخت -->
+                    <div class="flex justify-between items-center bg-slate-700/50 p-3 rounded-lg border-r-4 border-sky-400">
+                        <span class="font-medium text-slate-300">پیش پرداخت (در زمان عقد قرارداد):</span>
+                        <span class="font-extrabold text-white">۱۰۰,۰۰۰,۰۰۰ تومان</span>
+                    </div>
+
+                    <!-- اقساط (برنامه‌ریزی ۳ ماهه بر اساس توافق فعلی) -->
+                    <div class="flex justify-between items-center p-3 rounded-lg border-r-4 border-indigo-400">
+                        <span class="font-medium text-slate-300">قسط اول (پایان ماه اول):</span>
+                        <span class="font-bold">۵۳,۰۰۰,۰۰۰ تومان</span>
+                    </div>
+                     <div class="flex justify-between items-center p-3 rounded-lg border-r-4 border-indigo-400">
+                        <span class="font-medium text-slate-300">قسط دوم (پایان ماه دوم):</span>
+                        <span class="font-bold">۵۲,۰۰۰,۰۰۰ تومان</span>
+                    </div>
+                     <div class="flex justify-between items-center p-3 rounded-lg border-r-4 border-indigo-400">
+                        <span class="font-medium text-slate-300">قسط سوم (پایان ماه سوم):</span>
+                        <span class="font-bold">۵۲,۰۰۰,۰۰۰ تومان</span>
+                    </div>
+                    
+                    <p class="text-xs text-slate-500 pt-2">جمع کل پرداختی: ۲۵۷,۰۰۰,۰۰۰ تومان (۲,۵۷۰,۰۰۰,۰۰۰ ریال)</p>
+                </div>
+            </div>
+
+            <!-- بلوک ۲: جدول جمع‌بندی مالی (Financial Summary) -->
+            <div class="w-full md:w-96 space-y-3 p-6 bg-slate-700/50 backdrop-blur-sm border-2 border-indigo-500 rounded-xl shadow-2xl shadow-indigo-600/30">
+                
+                <!-- مجموع ناخالص (۲,۵۷۰,۰۰۰,۰۰۰ ریال) -->
+                <div class="flex justify-between text-base text-slate-300">
+                    <span>مجموع خدمات (ناخالص):</span>
+                    <span id="gross-total" data-amount="2570000000" class="font-medium">۲,۵۷۰,۰۰۰,۰۰۰ ریال</span>
+                </div>
+
+                <!-- مالیات و ارزش افزوده -->
+                <div class="flex justify-between text-base text-slate-300 border-b border-slate-600 pb-3">
+                    <span>مالیات و ارزش افزوده (۰%):</span>
+                    <span class="font-medium">۰ ریال</span>
+                </div>
+
+                <!-- مبلغ نهایی قابل پرداخت (۲,۵۷۰,۰۰۰,۰۰۰ ریال) -->
+                <div class="flex justify-between text-2xl font-extrabold pt-4">
+                    <span class="text-white">مبلغ قابل پرداخت نهایی:</span>
+                    <span id="final-total" data-amount="2570000000" class="text-sky-400">۲,۵۷۰,۰۰۰,۰۰۰ ریال</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش جدید: توضیحات و نکات فاکتور (تکمیل شده) -->
+        <section class="mt-10 p-6 bg-slate-800 rounded-xl shadow-2xl border-t-4 border-indigo-500/80">
+            <h3 class="text-xl font-bold text-indigo-400 mb-3 border-b border-slate-700 pb-2">توضیحات مهم فاکتور</h3>
+            <div class="text-sm text-slate-300 space-y-2">
+                <p>
+                    ۱. این صورت‌حساب شامل کلیه مراحل **تحلیل، طراحی، توسعه کامل (Frontend & Backend)، پیاده‌سازی و استقرار نهایی** پروژه وبسایت نوبت‌دهی و بستر ویدئو آنلاین می‌باشد.
+                </p>
+                <p>
+                    ۲. **پشتیبانی رایگان:** کلیه خدمات توسعه (بک‌اند و فرانت‌اند) شامل یک دوره پشتیبانی فنی و ادمینی **۲ ماهه رایگان** پس از تحویل و استقرار نهایی پروژه می‌باشد.
+                </p>
+                <p>
+                    ۳. **شرایط پرداخت اقساطی:** شرایط پرداخت اقساطی (پیش‌پرداخت و ۳ قسط ماهانه) بر اساس توافق طرفین تنظیم شده است و امکان بازه پرداخت انعطاف‌پذیر **تا سقف ۶ ماه** در قرارداد اصلی وجود دارد.
+                </p>
+                <p class="text-red-400 font-semibold mt-4">
+                    * توجه: این فاکتور تا یک ماه پس از تاریخ صدور (۱۴۰۴/۰۹/۱۴) اعتبار دارد. در صورت تأخیر در پرداخت هر یک از اقساط، جریمه دیرکرد به میزان **۱٪ روزانه از مبلغ کل قرارداد** محاسبه و اعمال خواهد شد.
+                </p>
+            </div>
+        </section>
+
+        <!-- فوتر - اطلاعات تماس و مالکیت -->
+        <footer class="text-center mt-12 text-slate-500 text-sm border-t border-slate-700 pt-6">
+            <h3 class="text-lg font-bold text-indigo-400 mb-2">اطلاعات تماس و تاییدیه</h3>
+            <!-- بخش جدید تماس با لینک مستقیم (tel:) -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 sm:gap-10 text-sm mt-2 text-slate-300 font-semibold">
+                <div class="text-center">
+                    <p class="text-base text-white">محمد جلیلوند</p>
+                    <a href="tel:09021385669" class="text-indigo-300 hover:text-indigo-400 transition-colors">
+                        📞 ۰۹۰۲۱۳۸۵۶۶۹
+                    </a>
+                </div>
+                <!-- خط جداکننده افقی برای دسکتاپ -->
+                <div class="text-center sm:border-r sm:border-slate-700 sm:pr-10">
+                    <p class="text-base text-white">مرتضی غلامیان</p>
+                    <a href="tel:09388867485" class="text-indigo-300 hover:text-indigo-400 transition-colors">
+                        📞 ۰۹۳۸۸۸۶۷۴۸۵
+                    </a>
+                </div>
+            </div>
+            <!-- انتهای بخش جدید تماس -->
+            <p class="mt-4 text-xs text-slate-600 font-semibold">این سند با امضای دیجیتال تأیید شده و نیازی به مهر فیزیکی ندارد. مالکیت مادی و معنوی متعلق به شرکت فناوران هوشمند الماس پارس می‌باشد.</p>
+        </footer>
+    </div>
+</body>
+</html>
